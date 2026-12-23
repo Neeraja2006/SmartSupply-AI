@@ -1,101 +1,153 @@
-# SmartSupply AI — Retail Demand Forecasting & Inventory Planning
+# 📦 SmartSupply AI
+### Retail Demand Forecasting & Dynamic Inventory Optimization
 
-An end-to-end academic portfolio project that aggregates historical retail sales, engineers time-series and calendar features, trains and evaluates XGBoost regression models, generates recursive demand forecasts, and presents forecasting and inventory-planning outputs in a Streamlit dashboard.
+SmartSupply AI is a machine learning-based retail analytics application that forecasts future sales and helps businesses make better inventory planning decisions.
 
-## Project highlights
+The project uses historical retail sales data, an XGBoost regression model, and an interactive Streamlit dashboard to generate demand forecasts and inventory recommendations.
 
-- Aggregates daily unit sales across the FOODS, HOUSEHOLD and HOBBIES categories.
-- Creates lag, rolling-average, calendar and event-type features.
-- Compares XGBoost models using 5, 10 and 16 input features.
-- Uses a chronological 80/20 train/test split.
-- Evaluates the final 16-feature XGBoost model with MAE, RMSE and R².
-- Runs three-fold `TimeSeriesSplit` evaluation in the notebook.
-- Generates recursive 7-, 14- and 28-day forecasts.
-- Provides a Streamlit dashboard with Executive Overview, Demand Forecasting, Inventory Optimization, Model Performance and About Project pages.
+## 🚀 Key Features
 
-## Reported model results
+- **Historical Sales Analysis:** Explore historical retail sales trends.
+- **Demand Forecasting:** Generate 7-day, 14-day and 28-day sales forecasts.
+- **Live AI Forecasting:** Generate new predictions using a trained XGBoost model.
+- **Dynamic Inventory Optimization:** Calculate lead-time demand, safety stock, reorder points and recommended order quantities.
+- **Model Evaluation:** Compare machine learning models using MAE, RMSE and R².
+- **Interactive Dashboard:** Explore results through five Streamlit pages.
 
-The notebook reports the following chronological holdout results:
+## 🛠️ Technology Stack
 
-| Model | MAE | RMSE | R² |
-|---|---:|---:|---:|
-| XGBoost — 5 features | 2,644.73 | 3,862.27 | 0.6647 |
-| XGBoost — 10 features | 2,247.88 | 3,415.97 | 0.7377 |
-| XGBoost — 16 features | **2,008.96** | **3,076.87** | **0.7872** |
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Pandas & NumPy | Data processing |
+| XGBoost | Demand prediction |
+| Scikit-learn | Model evaluation |
+| Matplotlib | Data visualization |
+| Streamlit | Interactive dashboard |
+| Jupyter Notebook | Model development and analysis |
 
-The notebook's three-fold time-series cross-validation for the 16-feature model reports average MAE 2,090.52, average RMSE 2,961.04 and average R² 0.7748.
+## 📊 Model Performance
 
-These are results reported by the supplied notebook. They have not been independently reproduced here because the source dataset and saved output CSVs/model binary were not among the two uploaded files.
+The final XGBoost model uses 16 engineered features.
 
-## Repository layout
+| Metric | Result |
+|---|---:|
+| MAE | 2,008.96 |
+| RMSE | 3,076.87 |
+| R² Score | 0.7872 |
+
+Three-fold time-series cross-validation results:
+
+- Average MAE: 2,090.52
+- Average RMSE: 2,961.04
+- Average R²: 0.7748
+
+The model was evaluated using a chronological train-test split to respect the time-series nature of the data.
+
+## 📦 Dynamic Inventory Optimization
+
+The application allows users to enter:
+
+- Current available stock
+- Supplier lead time
+- Target stock coverage
+
+It then calculates:
+
+1. Forecasted lead-time demand.
+2. Safety stock.
+3. Reorder point.
+4. Target stock.
+5. Recommended order quantity.
+6. Stock status.
+
+The inventory calculation uses the live 28-day forecast and the user's selected coverage period.
+
+## 🖥️ Dashboard Pages
+
+1. Executive Overview
+2. Demand Forecasting
+3. Inventory Optimization
+4. Model Performance
+5. About Project
+
+## 📁 Project Structure
 
 ```text
-SmartSupply_AI/
+SmartSupply-AI/
+│
 ├── app.py
+├── SmartSupply_AI_Demand_Forecasting.ipynb
 ├── smart_supply_xgboost_model.pkl
 ├── requirements.txt
-├── .gitignore
 ├── README.md
-├── docs/
-│   ├── MODEL_CARD.md
-│   ├── VALIDATION_REPORT.md
-│   ├── INVENTORY_LOGIC_AND_LIMITATIONS.md
-│   ├── PORTFOLIO_SUMMARY.md
-│   └── INTERVIEW_PREPARATION.md
-├── data/
-│   ├── forecast_7_days.csv
-│   ├── forecast_14_days.csv
-│   ├── forecast_28_days.csv
-│   ├── smartsupply_processed_data.csv
-│   ├── smartsupply_model_performance.csv
-│   └── smartsupply_inventory_recommendations.csv
-└── SmartSupply_AI_Demand_Forecasting.ipynb
+├── .gitignore
+│
+└── data/
+    ├── forecast_7_days.csv
+    ├── forecast_14_days.csv
+    ├── forecast_28_days.csv
+    ├── smartsupply_processed_data.csv
+    ├── smartsupply_model_performance.csv
+    └── smartsupply_inventory_recommendations.csv
 ```
 
-The `data/` files, notebook and model are expected project assets. They were not included in the two attachments reviewed for this documentation pack. Keep your existing working copies and place them in the structure above before publishing the repository.
+## ⚙️ How to Run the Project
 
-## Run locally
+### 1. Clone the repository
 
-Use Python 3.11 or 3.12 as a practical environment choice. Your current local virtual environment has successfully loaded the saved `XGBRegressor`; do not delete it if it is working.
+```bash
+git clone https://github.com/Neeraja2006/SmartSupply-AI.git
+```
 
-### Windows PowerShell
+### 2. Open the project folder
+
+```bash
+cd SmartSupply-AI
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Install dependencies
+
+Windows:
 
 ```powershell
-cd "C:\Users\<YOUR_USER>\Downloads\SmartSupply_AI"
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 5. Run the Streamlit application
+
+```powershell
 .\venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-If you are creating a fresh environment:
+Open the local URL displayed in your terminal, usually:
 
-```powershell
-py -3.12 -m venv venv
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-.\venv\Scripts\python.exe -m streamlit run app.py
-```
+`http://localhost:8501`
 
-Open the local URL printed by Streamlit (usually `http://localhost:8501`).
+## ⚠️ Project Limitations
 
-## Important implementation notes
+- The project uses historical M5 retail sales data from 2011–2016, not live 2026 retail data.
+- Forecasts represent aggregate daily sales across FOODS, HOUSEHOLD and HOBBIES categories, not individual product-level demand.
+- Future events and holidays are currently assumed to be absent in live forecasting.
+- Inventory recommendations are illustrative and use user-provided stock assumptions; they are not connected to a live warehouse or supplier system.
+- Category sales distribution in the Executive Overview uses predefined category totals.
 
-- The live forecast uses the last 28 observed daily totals to build lag and rolling features, then recursively feeds each prediction into the next forecast step.
-- In the current app, future event flags are set to `is_event=0` and `event_type_1_None=1`. Therefore, the live forecast does not currently model known future holidays/events.
-- Inventory recommendations are loaded from a precomputed CSV. They are not dynamically recalculated from the Live AI Forecast.
-- The inventory notebook uses aggregate total demand, a 7-day lead-time assumption, a 14-day target-stock horizon, a service-level z-value of 1.65 and a fixed current-inventory assumption of 250,000 units. These assumptions need business-specific calibration before operational use.
-- Category totals in the Executive Overview are hardcoded in `app.py`; they match the category totals printed in the notebook, but are not loaded dynamically from a data file.
-- This is a portfolio/learning prototype, not a production replenishment system. It does not connect to live point-of-sale, supplier, warehouse or inventory systems.
+This project is an academic and portfolio prototype, not a production-ready inventory management system.
 
-## Data source
+## 🎯 Project Objective
 
-The notebook uses the M5 retail forecasting dataset files, including `sales_train_validation.csv`, `calendar.csv` and `sell_prices.csv`. Include the dataset source and applicable terms/attribution in your public repository. Do not upload restricted or oversized source data if the dataset terms or platform rules do not permit it.
+The objective of SmartSupply AI is to demonstrate how machine learning and data analytics can support retail businesses in understanding demand patterns, forecasting future sales and making informed inventory planning decisions.
 
-## Suggested GitHub publishing checklist
+---
 
-1. Add the notebook, app, documentation and required small output CSVs.
-2. Add the trained model only after checking file size and repository policy. If it is too large, use Git LFS or provide a reproducible training/export step.
-3. Do not upload `venv/`, cache folders, personal paths, credentials or private data.
-4. Run the app from a clean environment.
-5. Verify all five pages and the live 7-, 14- and 28-day forecast options.
-6. Add screenshots to a `screenshots/` folder.
-7. Add the dataset source/attribution.
-8. Update this README if filenames or setup steps differ from your actual folder.
+**Developed as an AI & Data Science portfolio project.**
+
+**Author:** Neeraja
+
+**GitHub:** https://github.com/Neeraja2006/SmartSupply-AI
