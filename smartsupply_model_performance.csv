@@ -1,0 +1,4 @@
+Model,MAE,RMSE,R2 Score
+XGBoost - 5 Features,2644.73,3862.27,0.6647
+XGBoost - 10 Features,2247.88,3415.97,0.7377
+XGBoost - 16 Features,2008.96,3076.87,0.7872
